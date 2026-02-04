@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Valentine Choices</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-1: #fff3f9;
+  --bg-2: #ffd7ea;
+  --ink: #3b1b2a;
+  --accent: #ff4fa3;
+  --accent-2: #ff86c1;
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --shadow: 0 28px 70px rgba(42, 19, 30, 0.22);
+}
+
+html, body { height: 100%; }
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 207, 228, 0.8), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(255, 214, 238, 0.7), transparent 50%),
+    linear-gradient(160deg, #fff7fc 0%, #ffd1e6 55%, #ffc3dc 100%);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.5) 0, rgba(255, 255, 255, 0) 45%) 0 0 / 140px 140px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.35) 0, rgba(255, 255, 255, 0) 55%) 40px 60px / 160px 160px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+section.page {
+  min-height: 100vh;
+  padding: 70px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 2px solid var(--glass-border);
+  border-radius: 34px;
+  padding: 48px 40px 42px;
+  max-width: 1100px;
+  width: min(1100px, 100%);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.center { text-align: center; }
+
+.hero {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.hero h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 44px;
+  color: var(--accent);
+  text-shadow: 0 8px 18px rgba(255, 79, 163, 0.3);
+}
+
+.hero p {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #5a2b3e;
+}
+
+.tile-grid {
+  display: grid;
+  gap: 26px;
+  margin-top: 34px;
+  position: relative;
+  z-index: 1;
+}
+
+.question-tile {
+  position: relative;
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 26px;
+  padding: 30px 24px 24px;
+  box-shadow: 0 20px 50px rgba(53, 24, 37, 0.12);
+  animation: fadeUp 0.6s ease both;
+  text-align: center;
+}
+
+.question-tile::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 79, 163, 0.08);
+  pointer-events: none;
+}
+
+.question-title {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto 16px;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid rgba(255, 79, 163, 0.45);
+  border-radius: 999px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  color: var(--accent);
+  text-align: center;
+  line-height: 1.1;
+  max-width: 100%;
+  box-shadow: 0 10px 24px rgba(255, 79, 163, 0.18);
+  animation: float 5s ease-in-out infinite;
+}
+
+.option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  justify-content: center;
+}
+
+.option {
+  appearance: none;
+  flex: 0 1 220px;
+  max-width: 230px;
+  min-width: 170px;
+  border: 2px solid rgba(255, 79, 163, 0.35);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.3;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(255, 79, 163, 0.18);
+  border-color: rgba(255, 79, 163, 0.6);
+}
+
+.option.selected {
+  background: linear-gradient(135deg, rgba(255, 79, 163, 0.22), rgba(255, 255, 255, 0.95));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 79, 163, 0.2), 0 16px 30px rgba(255, 79, 163, 0.25);
+}
+
+.actions {
+  text-align: center;
+  margin-top: 34px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 16px 32px rgba(255, 79, 163, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  text-decoration: none;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 38px rgba(255, 79, 163, 0.45);
+  filter: brightness(1.03);
+}
+
+.cta.cta-outline {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px rgba(255, 79, 163, 0.22);
+}
+
+.cta.cta-outline:hover {
+  background: rgba(255, 79, 163, 0.12);
+  box-shadow: 0 18px 34px rgba(255, 79, 163, 0.3);
+}
+
+
+.cta:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  filter: none;
+  transform: none;
+  box-shadow: 0 12px 24px rgba(255, 79, 163, 0.25);
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(90, 43, 62, 0.7);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question-tile:nth-child(1) { animation-delay: 0.05s; }
+.question-tile:nth-child(2) { animation-delay: 0.1s; }
+.question-tile:nth-child(3) { animation-delay: 0.15s; }
+.question-tile:nth-child(4) { animation-delay: 0.2s; }
+.question-tile:nth-child(5) { animation-delay: 0.25s; }
+
+@media (max-width: 768px) {
+  .glass { padding: 36px 22px 32px; }
+  .hero h1 { font-size: 34px; }
+  .hero p { font-size: 16px; }
+  .question-title {
+    font-size: 20px;
+    padding: 8px 14px;
+    display: block;
+    width: 100%;
+  }
+  .option { flex: 1 1 100%; max-width: 100%; min-width: 0; }
+}
+
+/* Snapshot styles for download */
+#snapshot {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 900px;
+  padding: 20px;
+}
+
+.snapshot-card {
+  background: #fff6fb;
+  border-radius: 28px;
+  border: 2px solid #ffe0ef;
+  padding: 28px;
+  color: #3b1b2a;
+  box-shadow: 0 24px 50px rgba(53, 24, 37, 0.18);
+}
+
+.snapshot-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 38px;
+  color: var(--accent);
+  text-align: center;
+}
+
+.snapshot-date {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 6px;
+  margin-bottom: 20px;
+  color: #7a4158;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.snapshot-item {
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 79, 163, 0.2);
+}
+
+.snapshot-question {
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.snapshot-answer {
+  font-size: 16px;
+  font-weight: 600;
+  color: #3b1b2a;
+}
+</style>
+</head>
+
+<body>
+
+<section class="page">
+  <div class="glass" id="moment">
+    <header class="hero">
+      <h1>This Valentine, Let's Choose Our Day Together</h1>
+      <p>Because What We Do Matters Less Than How You Feel</p>
+    </header>
+
+    <div class="tile-grid">
+      <div class="question-tile" data-question="How Should We Dress For Each Other?">
+        <div class="question-title">How Should We Dress For Each Other?</div>
+        <div class="option-grid" role="group" aria-label="Dress choices">
+          <button class="option" type="button" aria-pressed="false" data-value="Traditional And Soft">Traditional And Soft</button>
+          <button class="option" type="button" aria-pressed="false" data-value="All Dressed Up And Stunning">All Dressed Up And Stunning</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Simple, Comfortable, And Us">Simple, Comfortable, And Us</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Party Ready And Confident">Party Ready And Confident</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Surprise Me Completely">Surprise Me Completely</button>
+        </div>
+      </div>
+
+      <div class="question-tile" data-question="How Should We Spend Our Time?">
+        <div class="question-title">How Should We Spend Our Time?</div>
+        <div class="option-grid" role="group" aria-label="Date ideas">
+          <button class="option" type="button" aria-pressed="false" data-value="Movie Theatre And Quiet Moments">Movie Theatre And Quiet Moments</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Netflix, Snacks, And No Rush">Netflix, Snacks, And No Rush</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Temple Visit And Gratitude Together">Temple Visit And Gratitude Together</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Long Drive With Music We Love">Long Drive With Music We Love</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Candlelight Dinner And Deep Talks">Candlelight Dinner And Deep Talks</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Stay In And Laugh All Night">Stay In And Laugh All Night</button>
+        </div>
+      </div>
+
+      <div class="question-tile" data-question="How Do You Want To Be Loved That Day?">
+        <div class="question-title">How Do You Want To Be Loved That Day?</div>
+        <div class="option-grid" role="group" aria-label="Love style">
+          <button class="option" type="button" aria-pressed="false" data-value="Extra Attention And Pampering">Extra Attention And Pampering</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Quiet Time And Meaningful Talks">Quiet Time And Meaningful Talks</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Fun, Laughing, And No Seriousness">Fun, Laughing, And No Seriousness</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Romance And Affection All Day">Romance And Affection All Day</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Surprise Me, I Trust You">Surprise Me, I Trust You</button>
+        </div>
+      </div>
+
+      <div class="question-tile" data-question="How Public Should Our Love Be?">
+        <div class="question-title">How Public Should Our Love Be?</div>
+        <div class="option-grid" role="group" aria-label="Public love">
+          <button class="option" type="button" aria-pressed="false" data-value="Just Us, No Distractions">Just Us, No Distractions</button>
+          <button class="option" type="button" aria-pressed="false" data-value="A Few Cute Pictures Together">A Few Cute Pictures Together</button>
+          <button class="option" type="button" aria-pressed="false" data-value="One Simple Story Post">One Simple Story Post</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Full Valentine Flex">Full Valentine Flex</button>
+          <button class="option" type="button" aria-pressed="false" data-value="No Phones, Only Presence">No Phones, Only Presence</button>
+        </div>
+      </div>
+
+      <div class="question-tile" data-question="How Should The Day End?">
+        <div class="question-title">How Should The Day End?</div>
+        <div class="option-grid" role="group" aria-label="Ending">
+          <button class="option" type="button" aria-pressed="false" data-value="Late Night Talks And Silence">Late Night Talks And Silence</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Falling Asleep Together">Falling Asleep Together</button>
+          <button class="option" type="button" aria-pressed="false" data-value="A Surprise Ending By Me">A Surprise Ending By Me</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Soft Music And Holding Hands">Soft Music And Holding Hands</button>
+          <button class="option" type="button" aria-pressed="false" data-value="Something I'll Never Forget">Something I'll Never Forget</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="action-row">
+        <button class="cta" id="saveMoment" type="button">Save This Moment</button>
+        <a class="cta cta-outline" href="flip.html">Continue</a>
+      </div>
+      <div class="hint">Your saved image will include only your chosen answers.</div>
+    </div>
+  </div>
+</section>
+
+<div id="snapshot" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+const tiles = Array.from(document.querySelectorAll('.question-tile'));
+
+tiles.forEach(tile => {
+  const options = Array.from(tile.querySelectorAll('.option'));
+  options.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const wasSelected = btn.classList.contains('selected');
+      options.forEach(opt => {
+        opt.classList.remove('selected');
+        opt.setAttribute('aria-pressed', 'false');
+      });
+      if (!wasSelected) {
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+    });
+  });
+});
+
+const saveBtn = document.getElementById('saveMoment');
+const snapshot = document.getElementById('snapshot');
+
+function collectResponses() {
+  return tiles.map(tile => {
+    const question = tile.dataset.question || tile.querySelector('.question-title').textContent.trim();
+    const answers = Array.from(tile.querySelectorAll('.option.selected'))
+      .map(btn => btn.dataset.value || btn.textContent.trim());
+    return {
+      question,
+      answer: answers.length ? answers.join(', ') : 'No choice yet'
+    };
+  });
+}
+
+async function sendToFormspree(responses) {
+  try {
+    await fetch('https://formspree.io/f/xgvnrrrv', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        date: new Date().toLocaleString(),
+        responses
+      })
+    });
+  } catch (err) {
+    console.warn('Formspree send failed', err);
+  }
+}
+
+function buildSnapshot() {
+  snapshot.innerHTML = '';
+
+  const card = document.createElement('div');
+  card.className = 'snapshot-card';
+
+  const title = document.createElement('div');
+  title.className = 'snapshot-title';
+  title.textContent = 'Our Valentine Choices';
+  card.appendChild(title);
+
+  const date = document.createElement('div');
+  date.className = 'snapshot-date';
+  date.textContent = new Date().toLocaleDateString(undefined, {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric'
+  });
+  card.appendChild(date);
+
+  const responses = collectResponses();
+
+  responses.forEach(itemData => {
+    const item = document.createElement('div');
+    item.className = 'snapshot-item';
+
+    const question = document.createElement('div');
+    question.className = 'snapshot-question';
+    question.textContent = itemData.question;
+    item.appendChild(question);
+
+    const answer = document.createElement('div');
+    answer.className = 'snapshot-answer';
+    answer.textContent = itemData.answer;
+    item.appendChild(answer);
+
+    card.appendChild(item);
+  });
+
+  snapshot.appendChild(card);
+}
+
+saveBtn.addEventListener('click', async () => {
+  if (!window.html2canvas) {
+    alert('Save is not ready yet. Please try again in a moment.');
+    return;
+  }
+
+  const originalText = saveBtn.textContent;
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'Saving...';
+
+  buildSnapshot();
+  const responses = collectResponses();
+  const sendPromise = sendToFormspree(responses);
+
+  await document.fonts.ready;
+
+  try {
+    const canvas = await html2canvas(snapshot, { backgroundColor: null, scale: 2 });
+    const link = document.createElement('a');
+    link.download = 'valentine-moment.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    await sendPromise;
+  } catch (err) {
+    alert('Something went wrong while saving. Please try again.');
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = originalText;
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&family=Miss+Fajardose&family=Hurricane&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+    background: radial-gradient(circle at 20% 10%, rgba(255,47,146,0.22), transparent 55%),
+              radial-gradient(circle at 80% 90%, rgba(255,140,200,0.22), transparent 50%),
+              linear-gradient(160deg, #2b1620 0%, #1b111a 40%, #120f18 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.envelope {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(80vw, 380px);
+  height: 240px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.envelope:hover { transform: translate(-50%, -50%) translateY(-4px); }
+
+.envelope .back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, #ff4da0, #ff2f92 45%, #d61c6d);
+  border-radius: 16px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+}
+
+.envelope .flap {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 60%;
+  background: linear-gradient(135deg, #ff78b4, #ff2f92);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.6s ease;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.envelope .front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(255,255,255,0.15), rgba(255,255,255,0));
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.open-text{
+  position:absolute;
+  left:50%;
+  top:75%;
+  transform:translateX(-50%);
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#ffffff;
+  opacity:0.85;
+}
+
+.seal-heart{
+  width:26px;
+  height:26px;
+  fill:#ff1f5a;
+  display:block;
+  shape-rendering: geometricPrecision;
+}
+
+.envelope .seal {
+  color:#ff1f5a;
+
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  background: radial-gradient(circle at 30% 30%, #ffd1e6, #ff2f92 70%);
+  border-radius: 50%;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+  display: grid;
+  place-items: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 24px;
+}
+
+.letter {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  font-family: 'Hurricane', cursive;
+  width: min(90vw, 620px);
+  z-index: 3;
+  min-height: 220px;
+  max-height: 70vh;
+  background: rgba(255,255,255,0.95);
+  color: #2b1a23;
+  border-radius: 14px;
+  padding: 28px 30px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  transform: translate(-50%, -40%);
+  opacity: 0;
+  transition: transform 0.7s ease, opacity 0.7s ease;
+  text-align: center;
+  overflow: auto;
+}
+
+.letter h1 {
+  font-family: 'Hurricane', cursive;
+  font-size: 40px;
+  margin-bottom: 8px;
+  color: #ff2f92;
+}
+.letter p { line-height: 1.5; font-size: 22px; margin-bottom: 10px; }
+
+.scene.open .flap { transform: rotateX(180deg); }
+.scene.open .letter { transform: translate(-50%, -50%); opacity: 1; pointer-events: auto; }
+
+.cta{
+  display:inline-flex;
+  font-family: 'Playfair Display', serif;
+  align-items:center;
+  gap:10px;
+  margin-top:16px;
+  padding:12px 26px;
+  border-radius:999px;
+  border:2px solid #ff2f92;
+  color:#ffffff;
+  text-decoration:none;
+  font-weight:700;
+  letter-spacing:0.4px;
+  background:#ff2f92;
+  box-shadow:0 14px 32px rgba(255,47,146,0.35);
+  transition:transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 18px 38px rgba(255,47,146,0.45);
+  filter:brightness(1.03);
+}
+.cta-arrow{
+  width:18px;
+  height:18px;
+  stroke:#ffffff;
+  stroke-width:2.5;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+</style>
+</head>
+
+<body>
+  <div class="scene" id="scene">
+    <div class="envelope" id="envelope" aria-label="Open love letter" role="button" tabindex="0">
+      <div class="back"></div>
+      <div class="flap"></div>
+      <div class="front"></div>
+      <div class="seal">
+        <svg class="seal-heart" viewBox="0 0 32 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path d="M23 1.5c-3.2 0-6.1 1.6-7.7 4.1-1.6-2.5-4.5-4.1-7.7-4.1C3.4 1.5 0 4.9 0 9.1c0 7.5 8 13.6 13.5 17.4 1.5 1 2.5 1.7 2.5 1.7s1-.6 2.5-1.7C24 22.7 32 16.6 32 9.1c0-4.2-3.4-7.6-9-7.6z"/>
+        </svg>
+      </div>
+      <div class="open-text">Tap Heart To Open</div>
+            
+
+    </div>
+  <div class="letter">
+        <h1>To My Favorite Person</h1>
+        <p>
+          I Don?t Know When It Happened ?<br>
+          Somewhere Between Our Laughs,<br>
+          Our Fights, And Our Late Night Talks?<br>
+          You Became Home.<br>
+          You Make Ordinary Days Feel Special,<br>
+          And Special Days Feel Unforgettable.<br>
+          Loving You Feels Easy, Comforting,<br>
+          And A Little Exciting All At Once.<br>
+          This Letter Is Just A Small Reminder<br>
+          Of Something I Feel Every Single Day.
+        </p>
+        <p style="margin-top:12px">
+          Forever Yours,<br>
+          Your Love
+        </p>
+        <a class="cta" href="choice.html"><span>Continue</span><svg class="cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m0 0l-4-4m4 4l-4 4" /></svg></a>
+      </div>
+  
+  </div>
+
+<script>
+const scene = document.getElementById('scene');
+const envelope = document.getElementById('envelope');
+
+function toggleOpen(){
+  scene.classList.toggle('open');
+}
+
+envelope.addEventListener('click', toggleOpen);
+envelope.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    toggleOpen();
+  }
+});
+</script>
+</body>
+</html>

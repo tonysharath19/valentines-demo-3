@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why I Love You</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --ink: #3b1b2a;
+  --accent: #d63384;
+  --accent-soft: rgba(214, 51, 132, 0.35);
+  --tile: #ffffff;
+  --shadow: 0 18px 40px rgba(214, 51, 132, 0.18);
+}
+html, body {
+  height:100%;
+  font-family:'Playfair Display', serif;
+  color: var(--ink);
+  background:#fff0f6;
+}
+
+/* ===== GLOBAL ===== */
+section {
+  min-height:100vh;
+  padding:60px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.wrap {
+  width:100%;
+  max-width:1100px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:26px;
+}
+
+.hero {
+  text-align:center;
+}
+
+.hero h1 {
+  font-family:'Dancing Script', cursive;
+  font-size:44px;
+  color: var(--accent);
+}
+
+.hero p {
+  margin-top:8px;
+  font-size:18px;
+  color:#5a2b3e;
+  font-weight:600;
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+/* ===== GRID ===== */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:26px;
+  max-width:1100px;
+  width:100%;
+  align-items: stretch;
+}
+
+/* ===== FLIP CARD ===== */
+.flip-card {
+  perspective:1200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.flip-card::before {
+  content: "";
+  display: block;
+  padding-top: 100%;
+}
+
+.flip-inner {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  transition:transform 0.8s ease;
+  cursor:pointer;
+}
+
+.flip-card.active .flip-inner {
+  transform:rotateY(180deg);
+}
+
+.flip-face {
+  position:absolute;
+  inset:0;
+  border-radius:0;
+  backface-visibility:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  text-align:center;
+  border:none;
+  box-shadow:none;
+  background: transparent;
+  width:100%;
+  height:100%;
+}
+
+/* ===== FRONT ===== */
+.flip-front {
+  font-size:22px;
+  font-weight:600;
+  flex-direction: column;
+  gap: 4px;
+  padding:24px;
+  background: var(--tile);
+}
+
+.why-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.9;
+}
+
+.why-line {
+  display: block;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.why-1 { font-size: 20px; }
+.why-2 { font-size: 28px; }
+.why-3 { font-size: 36px; }
+.why-4 { font-size: 44px; }
+.why-5 { font-size: 52px; }
+.why-6 { font-size: 60px; }
+
+/* ===== BACK ===== */
+.flip-back {
+  transform:rotateY(180deg);
+  overflow:hidden;
+  background: #14000a;
+  position: relative;
+}
+
+.flip-back img {
+  position:absolute;
+  inset:0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display:block;
+  filter: saturate(1.05);
+  z-index: 1;
+}
+
+.flip-back .tagline {
+  position:absolute;
+  inset:auto 0 0 0;
+  padding:16px;
+  background:linear-gradient(to top, rgba(214, 51, 132, 0.8), transparent);
+  font-size:16px;
+  color:#ffffff;
+  z-index: 2;
+}
+
+
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .grid { grid-template-columns:repeat(2, 1fr); }
+}
+
+@media(max-width:600px){
+  .hero h1 { font-size:34px; }
+  .hero p { font-size:16px; }
+  .grid { grid-template-columns:1fr; }
+  .why-1 { font-size: 18px; }
+  .why-2 { font-size: 24px; }
+  .why-3 { font-size: 30px; }
+  .why-4 { font-size: 36px; }
+  .why-5 { font-size: 42px; }
+  .why-6 { font-size: 48px; }
+}
+
+.actions {
+  margin-top: 26px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 14px 30px rgba(214, 51, 132, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 38px rgba(214, 51, 132, 0.38);
+  filter: brightness(1.04);
+}
+</style>
+</head>
+
+<body>
+
+<section>
+  <div class="wrap">
+    <header class="hero">
+      <h1>6 Reasons Why I Love You?</h1>
+      <p>Flip to Know</p>
+    </header>
+
+    <div class="grid">
+
+      <!-- CARD 1 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front accent-text">
+            <div class="why-stack">
+              <span class="why-line why-1">WHY?</span>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <img src="https://images.unsplash.com/photo-1485893086445-ed75865251e0?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+            <div class="tagline">Because You Look Cute</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front accent-text">
+            <div class="why-stack">
+              <span class="why-line why-1">WHY?</span>
+              <span class="why-line why-2">WHY?</span>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <img src="https://images.unsplash.com/photo-1615555896813-401d84a0d737?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNhcmVlJTIwbW9kZWx8ZW58MHx8MHx8fDA%3D" alt="">
+            <div class="tagline">Because You Look Cute In Saree</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front accent-text">
+            <div class="why-stack">
+              <span class="why-line why-1">WHY?</span>
+              <span class="why-line why-2">WHY?</span>
+              <span class="why-line why-3">WHY?</span>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <img src="https://www.bonobology.com/wp-content/uploads/2025/01/cute-aggression-biting.jpg" alt="">
+            <div class="tagline">Because You Bite Me</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front accent-text">
+            <div class="why-stack">
+              <span class="why-line why-1">WHY?</span>
+              <span class="why-line why-2">WHY?</span>
+              <span class="why-line why-3">WHY?</span>
+              <span class="why-line why-4">WHY?</span>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <img src="https://unsplash.com/photos/K07jvi25Qxg/download?force=true" alt="">
+            <div class="tagline">Because Your Smile Fixes My Mood</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front accent-text">
+            <div class="why-stack">
+              <span class="why-line why-1">WHY?</span>
+              <span class="why-line why-2">WHY?</span>
+              <span class="why-line why-3">WHY?</span>
+              <span class="why-line why-4">WHY?</span>
+              <span class="why-line why-5">WHY?</span>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <img src="https://plus.unsplash.com/premium_photo-1723672940885-b41d0a90fa6f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Y291cGxlJTIwaHVnfGVufDB8MnwwfHx8MA%3D%3D" alt="">
+            <div class="tagline">Because You're My Safe Place</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front accent-text">
+            <div class="why-stack">
+              <span class="why-line why-1">WHY?</span>
+              <span class="why-line why-2">WHY?</span>
+              <span class="why-line why-3">WHY?</span>
+              <span class="why-line why-4">WHY?</span>
+              <span class="why-line why-5">WHY?</span>
+              <span class="why-line why-6">WHY?</span>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <img src="https://plus.unsplash.com/premium_photo-1719610047457-912c204bbe9a?q=80&w=898&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+            <div class="tagline">Because Life Feels Better With You In It</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <a class="cta" href="qualities.html">Continue</a>
+    </div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.flip-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    card.classList.toggle('active');
+  });
+});
+</script>
+
+</body>
+</html>

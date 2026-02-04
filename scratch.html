@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scratch Surprise</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --ink: #3a1d2b;
+  --accent: #d63384;
+  --accent-soft: rgba(214, 51, 132, 0.22);
+  --glass: rgba(255, 255, 255, 0.7);
+  --border: rgba(255, 255, 255, 0.85);
+  --shadow: 0 24px 60px rgba(214, 51, 132, 0.22);
+}
+
+html, body { height: 100%; }
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 221, 236, 0.9), transparent 48%),
+    radial-gradient(circle at 80% 85%, rgba(255, 205, 227, 0.7), transparent 55%),
+    linear-gradient(160deg, #fff8fc 0%, #ffd7ea 60%, #ffc2dd 100%);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 60px 20px;
+}
+
+.glass {
+  width: min(620px, 100%);
+  background: var(--glass);
+  border: 2px solid var(--border);
+  border-radius: 34px;
+  padding: 44px 40px 38px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 44px;
+  color: var(--accent);
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #5a2b3e;
+}
+
+.scratch-wrap {
+  position: relative;
+  width: min(520px, 100%);
+  aspect-ratio: 4 / 3;
+  margin: 26px auto 0;
+  border-radius: 24px;
+  border: 2px solid var(--accent-soft);
+  overflow: hidden;
+  box-shadow: 0 18px 32px rgba(214, 51, 132, 0.18);
+  background: #fff;
+}
+
+#reveal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #fff2f7, #ffd6ea);
+  text-align: center;
+}
+
+#reveal h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 34px;
+  color: var(--accent);
+}
+
+#reveal p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5a2b3e;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  touch-action: none;
+}
+
+canvas.revealed {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.hint {
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(90, 43, 62, 0.7);
+}
+
+.cta {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 16px 30px rgba(214, 51, 132, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 40px rgba(214, 51, 132, 0.38);
+  filter: brightness(1.04);
+}
+
+@media (max-width: 600px) {
+  body { padding: 32px 16px; }
+  .glass { padding: 34px 24px 28px; }
+  .title { font-size: 34px; }
+  .subtitle { font-size: 14px; }
+  #reveal h2 { font-size: 28px; }
+  #reveal p { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+  <section class="glass">
+    <h1 class="title">Scratch Surprise</h1>
+    <p class="subtitle">Scratch gently to reveal &#10084;</p>
+
+    <div class="scratch-wrap" id="card">
+      <div id="reveal">
+        <div>
+          <p>
+            This Surprise Will Be Revealed<br>
+            On 14th February…<br><br>
+            By Me, Personally 💖<br><br>
+            Keep Waiting, Darling.
+          </p>
+        </div>
+      </div>
+      <canvas id="scratch"></canvas>
+    </div>
+    <a class="cta" href="finale.html">Continue</a>
+  </section>
+
+<script>
+const canvas = document.getElementById('scratch');
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+const card = document.getElementById('card');
+
+let isDrawing = false;
+let isRevealed = false;
+let lastCheck = 0;
+const threshold = 0.7;
+
+function drawCover() {
+  ctx.globalCompositeOperation = 'source-over';
+  const w = canvas.width;
+  const h = canvas.height;
+
+  const g = ctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, '#ff9ecb');
+  g.addColorStop(1, '#ffd0e6');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(-w * 0.2, h * 0.2);
+  ctx.lineTo(w * 1.2, h * 0.9);
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(-w * 0.1, h * 0.05);
+  ctx.lineTo(w * 1.1, h * 0.7);
+  ctx.stroke();
+}
+
+function resize() {
+  canvas.width = card.clientWidth;
+  canvas.height = card.clientHeight;
+  canvas.classList.remove('revealed');
+  isRevealed = false;
+  drawCover();
+}
+
+window.addEventListener('resize', resize);
+resize();
+
+function scratch(x, y) {
+  if (isRevealed) return;
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath();
+  ctx.arc(x, y, 22, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function getScratchedPercent() {
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  let transparent = 0;
+  let total = 0;
+  const step = 8;
+  for (let i = 3; i < imageData.length; i += 4 * step) {
+    total++;
+    if (imageData[i] === 0) transparent++;
+  }
+  return transparent / total;
+}
+
+function checkReveal() {
+  const now = performance.now();
+  if (now - lastCheck < 150) return;
+  lastCheck = now;
+  if (getScratchedPercent() >= threshold) {
+    isRevealed = true;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    canvas.classList.add('revealed');
+  }
+}
+
+function pointerPosition(event) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: event.clientX - rect.left,
+    y: event.clientY - rect.top
+  };
+}
+
+canvas.addEventListener('pointerdown', (event) => {
+  isDrawing = true;
+  const pos = pointerPosition(event);
+  scratch(pos.x, pos.y);
+  checkReveal();
+});
+
+canvas.addEventListener('pointermove', (event) => {
+  if (!isDrawing) return;
+  const pos = pointerPosition(event);
+  scratch(pos.x, pos.y);
+  checkReveal();
+});
+
+canvas.addEventListener('pointerup', () => {
+  isDrawing = false;
+  checkReveal();
+});
+
+canvas.addEventListener('pointerleave', () => {
+  isDrawing = false;
+});
+</script>
+</body>
+</html>

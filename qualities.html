@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Amazing Qualities</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --ink: #3a1d2b;
+  --accent: #d63384;
+  --accent-soft: rgba(214, 51, 132, 0.2);
+  --glass: rgba(255, 255, 255, 0.7);
+  --border: rgba(255, 255, 255, 0.85);
+  --shadow: 0 24px 60px rgba(214, 51, 132, 0.2);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--ink);
+  background: #fff3f9;
+  min-height: 100vh;
+  padding: 60px;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+
+.glow {
+  display: none;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, 100%);
+  background: var(--glass);
+  border: 2px solid var(--border);
+  border-radius: 34px;
+  padding: 50px 44px 40px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  text-align: center;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.header h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 46px;
+  color: var(--accent);
+}
+
+.header p {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #5a2b3e;
+}
+
+.qualities {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.quality {
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--accent-soft);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 12px 26px rgba(214, 51, 132, 0.12);
+  display: grid;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  flex: 0 1 220px;
+  max-width: 240px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.quality:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(214, 51, 132, 0.45);
+  box-shadow: 0 24px 38px rgba(214, 51, 132, 0.22);
+}
+
+.quality::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.75), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.quality:hover::after {
+  opacity: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  justify-content: center;
+  width: 100%;
+}
+
+.badge span {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(214, 51, 132, 0.12);
+}
+
+.quality p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #40212f;
+}
+
+.actions {
+  margin-top: 26px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 16px 30px rgba(214, 51, 132, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 40px rgba(214, 51, 132, 0.38);
+  filter: brightness(1.04);
+}
+
+@media (max-width: 700px) {
+  body { padding: 32px; }
+  .card { padding: 28px 18px 24px; }
+  .header h1 { font-size: 30px; }
+  .header p { font-size: 13px; }
+  .qualities { gap: 12px; }
+  .quality {
+    flex: 0 1 calc(50% - 16px);
+    max-width: calc(50% - 16px);
+    padding: 12px 10px;
+    gap: 6px;
+  }
+  .badge { font-size: 10px; letter-spacing: 0.8px; }
+  .badge span { width: 20px; height: 20px; }
+  .quality p { font-size: 13px; line-height: 1.45; }
+}
+</style>
+</head>
+
+<body>
+  <div class="glow one" aria-hidden="true"></div>
+  <div class="glow two" aria-hidden="true"></div>
+
+  <main class="page">
+  <section class="card">
+      <header class="header">
+        <h1>Your Amazing Qualities</h1>
+        <p>All the little things that make you unforgettable.</p>
+      </header>
+
+      <div class="qualities">
+        <div class="quality">
+          <div class="badge"><span>&#10084;</span>Kind Heart</div>
+          <p>You care so deeply that it makes everything around you feel softer.</p>
+        </div>
+        <div class="quality">
+          <div class="badge"><span>&#10024;</span>Thoughtful</div>
+          <p>You notice details others miss and turn them into sweet moments.</p>
+        </div>
+        <div class="quality">
+          <div class="badge"><span>&#127800;</span>Gentle</div>
+          <p>Your kindness lives in the smallest gestures, and I always feel them.</p>
+        </div>
+        <div class="quality">
+          <div class="badge"><span>&#128161;</span>Curious</div>
+          <p>You ask the cutest questions and make me think in the best way.</p>
+        </div>
+        <div class="quality">
+          <div class="badge"><span>&#127752;</span>Bright</div>
+          <p>You bring color to ordinary days just by being yourself.</p>
+        </div>
+        <div class="quality">
+          <div class="badge"><span>&#128522;</span>Playful</div>
+          <p>You do silly things without realizing, and I love every second.</p>
+        </div>
+        <div class="quality">
+          <div class="badge"><span>&#128293;</span>Strong</div>
+          <p>You stay calm in storms and somehow keep everyone else steady too.</p>
+        </div>
+        <div class="quality">
+          <div class="badge"><span>&#129505;</span>Loving</div>
+          <p>You love honestly, fully, and in a way that feels safe.</p>
+        </div>
+        <div class="quality">
+          <div class="badge"><span>&#127775;</span>Special</div>
+          <p>No one feels like you do. That is your magic.</p>
+        </div>
+        <div class="quality">
+          <div class="badge"><span>&#128515;</span>Fun</div>
+          <p>Life is lighter around you, and that is my favorite feeling.</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="cta" href="scratch.html">Continue</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

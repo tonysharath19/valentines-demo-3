@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Final Moment</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --ink: #3b1b2a;
+  --accent: #e23b87;
+  --accent-dark: #b01659;
+  --glass: rgba(255, 255, 255, 0.7);
+  --border: rgba(255, 255, 255, 0.85);
+  --shadow: 0 30px 80px rgba(80, 24, 46, 0.35);
+}
+
+html, body { height: 100%; }
+body {
+  font-family: 'Playfair Display', serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 205, 230, 0.9), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(255, 180, 215, 0.7), transparent 50%),
+    linear-gradient(160deg, #2c0f1f 0%, #4a1730 40%, #ffb6d6 140%);
+  overflow: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(10px);
+  opacity: 0.6;
+  z-index: 0;
+}
+body::before {
+  top: -120px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7), transparent 65%);
+}
+body::after {
+  bottom: -140px;
+  right: -60px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent 70%);
+}
+
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 70px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  width: min(700px, 100%);
+  background: var(--glass);
+  border: 2px solid var(--border);
+  border-radius: 36px;
+  padding: 54px 52px 48px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.9s ease both;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-family: 'Quicksand', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(59, 27, 42, 0.7);
+}
+
+h1 {
+  margin-top: 12px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 56px;
+  font-weight: 700;
+  color: #c2185b;
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.95),
+    0 0 16px rgba(255, 255, 255, 0.8),
+    0 0 28px rgba(255, 255, 255, 0.6);
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: #0b0b0b;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.95),
+    0 0 14px rgba(255, 255, 255, 0.8),
+    0 0 28px rgba(255, 255, 255, 0.6);
+}
+
+.question {
+  margin-top: 24px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #ffffff;
+  text-shadow:
+    0 0 8px rgba(122, 15, 28, 0.95),
+    0 0 16px rgba(122, 15, 28, 0.8),
+    0 0 28px rgba(122, 15, 28, 0.6);
+}
+
+.buttons {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.btn {
+  min-width: 150px;
+  padding: 14px 34px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-yes {
+  border: 2px solid var(--accent);
+  background: linear-gradient(135deg, #ff6fb3, #e23b87);
+  color: #ffffff;
+  box-shadow: 0 18px 34px rgba(226, 59, 135, 0.35);
+}
+
+.btn-yes:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 24px 40px rgba(226, 59, 135, 0.45);
+  filter: brightness(1.05);
+}
+
+.btn-no {
+  border: 2px solid rgba(226, 59, 135, 0.6);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--accent-dark);
+  box-shadow: 0 14px 24px rgba(226, 59, 135, 0.2);
+}
+
+.btn-no:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+}
+
+.celebrate {
+  margin-top: 26px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 36px;
+  font-weight: 700;
+  color: #7a0f1c;
+  display: none;
+  text-shadow:
+    0 0 8px rgba(255, 47, 146, 0.9),
+    0 0 16px rgba(255, 47, 146, 0.75),
+    0 0 28px rgba(255, 47, 146, 0.6);
+  animation: pulseGlow 1.8s ease-in-out infinite;
+}
+
+.promise {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #5a2b3e;
+  display: none;
+}
+
+#popup {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 5, 10, 0.5);
+  z-index: 5;
+}
+
+.popup-card {
+  width: min(420px, 90%);
+  background: var(--glass);
+  border: 2px solid var(--border);
+  border-radius: 28px;
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.3);
+}
+
+.popup-card p {
+  font-size: 16px;
+  font-weight: 700;
+  color: #5a2b3e;
+  margin-bottom: 18px;
+}
+
+.popup-card .btn {
+  min-width: 120px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  font-size: 22px;
+  animation: floatUp 6s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+  animation: twinkle 1.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) scale(0.9); opacity: 1; }
+  to { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 6px rgba(255, 47, 146, 0.7),
+      0 0 14px rgba(255, 47, 146, 0.6),
+      0 0 22px rgba(255, 47, 146, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow:
+      0 0 12px rgba(255, 47, 146, 0.95),
+      0 0 24px rgba(255, 47, 146, 0.85),
+      0 0 40px rgba(255, 47, 146, 0.7);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .card { padding: 42px 28px 38px; }
+  h1 { font-size: 44px; }
+  .subtitle { font-size: 22px; }
+  .question { font-size: 24px; }
+  .btn { min-width: 130px; font-size: 16px; }
+  .celebrate { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+  <main class="stage">
+    <section class="card">
+      <h1>My Forever Favorite</h1>
+  <div class="subtitle" id="subtitleText">You make everything softer, sweeter, and brighter.</div>
+  <div class="question" id="questionText">Will you be my Valentine?</div>
+
+      <div class="buttons">
+        <button class="btn btn-yes" id="yes" type="button">Yes</button>
+        <button class="btn btn-no" id="no" type="button">No</button>
+      </div>
+
+      <div class="celebrate" id="celebrateText">She Said Yes 💖</div>
+      <div class="promise" id="promiseText">Now and always, it’s you.</div>
+    </section>
+  </main>
+
+  <div id="popup">
+    <div class="popup-card">
+      <p>Even The Technology is cheering for us.<br>Just say YES.</p>
+      <button class="btn btn-yes" type="button" id="closePopup">Okay</button>
+    </div>
+  </div>
+
+<script>
+let noCount = 0;
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const buttonsWrap = document.querySelector('.buttons');
+const popup = document.getElementById('popup');
+const closePopup = document.getElementById('closePopup');
+const celebrateText = document.getElementById('celebrateText');
+const promiseText = document.getElementById('promiseText');
+const subtitleText = document.getElementById('subtitleText');
+const questionText = document.getElementById('questionText');
+
+function moveNoButton() {
+  const maxX = 120;
+  const maxY = 80;
+  const x = (Math.random() * maxX) - maxX / 2;
+  const y = (Math.random() * maxY) - maxY / 2;
+  const rotate = (Math.random() * 8) - 4;
+  noBtn.style.transform = `translate(${x}px, ${y}px) rotate(${rotate}deg)`;
+}
+
+noBtn.addEventListener('click', () => {
+  noCount += 1;
+  if (noCount >= 3) {
+    popup.style.display = 'flex';
+    noBtn.style.display = 'none';
+    yesBtn.style.transform = 'scale(1.12)';
+    return;
+  }
+  moveNoButton();
+});
+
+closePopup.addEventListener('click', () => {
+  popup.style.display = 'none';
+});
+
+yesBtn.addEventListener('click', () => {
+  yesBtn.style.display = 'none';
+  noBtn.style.display = 'none';
+  if (buttonsWrap) buttonsWrap.style.display = 'none';
+  if (subtitleText) subtitleText.style.display = 'none';
+  if (questionText) questionText.style.display = 'none';
+  if (promiseText) promiseText.style.display = 'none';
+  celebrateText.style.display = 'block';
+
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = 18 + Math.random() * 18 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 260);
+
+  for (let i = 0; i < 18; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * 100 + 'vw';
+    sparkle.style.top = Math.random() * 100 + 'vh';
+    sparkle.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 8000);
+  }
+});
+</script>
+</body>
+</html>
